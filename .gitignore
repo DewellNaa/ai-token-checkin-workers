@@ -7,6 +7,12 @@ oauth-state.json
 refresh_token.txt
 token-refresh.log
 *.log
+*_cache.json
+.*_cache.json
+*_state.json
+.*_state.json
+*_state.json.lock
+.*_state.json.lock
 
 # Cloudflare Wrangler
 .wrangler/

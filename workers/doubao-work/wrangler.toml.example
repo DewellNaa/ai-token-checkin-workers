@@ -1,0 +1,10 @@
+name = "doubao-daily-credits"
+main = "src/index.js"
+compatibility_date = "2024-11-01"
+
+[triggers]
+crons = ["15 1 * * *"]   # 每日 UTC 01:15 = 北京时间 09:15
+
+[[kv_namespaces]]
+binding = "DB"
+id = "YOUR_KV_NAMESPACE_ID"

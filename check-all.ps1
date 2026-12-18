@@ -16,7 +16,7 @@ if (Test-Path $EnvFile) {
 }
 
 $Proxy = $env:PROXY
-if (-not $Proxy) { $Proxy = "http://127.0.0.1:7897" }
+if (-not $Proxy) { $Proxy = "http://127.0.0.1:15236" }
 
 function Fetch-Status([string]$url) {
   if (-not $url) { return $null }

@@ -23,7 +23,7 @@ if os.path.exists(env_file):
                 k, v = line.split('=', 1)
                 env_vars[k.strip()] = v.strip()
 
-proxy = env_vars.get('PROXY') or os.environ.get('HTTP_PROXY') or 'http://127.0.0.1:7897'
+proxy = env_vars.get('PROXY') or os.environ.get('HTTP_PROXY') or 'http://127.0.0.1:15236'
 opener = urllib.request.build_opener(urllib.request.ProxyHandler({'http': proxy, 'https': proxy}))
 
 targets = [
@@ -87,7 +87,34 @@ for name, url in targets:
     except Exception as e:
         print(f"  {name:<14} 不可达   (网络超时或异常: {e})")
 
-# 5. ZCode (智谱清言) CLI 与活动雷达状态
+# 5. DoubaoWork (本地计划任务或 Worker)
+doubao_url = env_vars.get('DOUBAO_WORKER_URL')
+doubao_state = os.path.join(os.path.dirname(__file__), 'workers', 'doubao-work', 'scripts', '.doubao_state.json')
+if doubao_url:
+    try:
+        req = urllib.request.Request(doubao_url.rstrip('/') + '/status', headers={'User-Agent': 'Antigravity-Inspector'})
+        with opener.open(req, timeout=15) as resp:
+            lr = (json.loads(resp.read().decode('utf-8')).get('lastResult') or {})
+            st = "成功" if lr.get('ok') else "待命/失败"
+            print(f"  {'DoubaoWork':<14} {st:<8} {lr.get('claim',''):<20} 额度={lr.get('credits')} ({lr.get('at','-')[:19]})")
+    except Exception as e:
+        print(f"  {'DoubaoWork':<14} 不可达   ({e})")
+elif os.path.exists(doubao_state):
+    with open(doubao_state, 'r', encoding='utf-8') as f:
+        lr = json.load(f)
+    st = "成功" if lr.get('ok') else "待点签"
+    extra = []
+    if lr.get('streak_days') is not None:
+        extra.append(f"连签={lr['streak_days']}天")
+    if lr.get('credits') is not None:
+        extra.append(f"总额度={lr['credits']}")
+    if lr.get('error'):
+        extra.append(lr['error'])
+    print(f"  {'DoubaoWork':<14} {st:<8} {lr.get('claim',''):<20} {' '.join(extra)} ({lr.get('beijing_time','-')})")
+else:
+    print(f"  {'DoubaoWork':<14} [未运行] (本地计划任务尚未首次执行)")
+
+# 6. ZCode (智谱清言) CLI 与活动雷达状态
 zcode_engine = r'C:\Users\naif\.zcode\engine\resources\glm\zcode.cjs'
 zcode_cred = r'C:\Users\naif\.zcode\v2\credentials.json'
 if os.path.exists(zcode_engine) and os.path.exists(zcode_cred):

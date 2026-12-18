@@ -8,7 +8,7 @@
 import os
 import socket
 
-CANDIDATE_PORTS = (7897, 7890, 1080, 10809, 7891, 1081)
+CANDIDATE_PORTS = (15236, 7897, 7890, 1080, 10809, 7891, 1081)
 
 
 def port_alive(host, port, timeout=1.5):
@@ -32,7 +32,7 @@ def proxy_candidates(explicit=None, candidates=CANDIDATE_PORTS):
     if env and env not in out:
         out.append(env)
     if not out:
-        out.append("http://127.0.0.1:7897")
+        out.append("http://127.0.0.1:15236")
     return out
 
 
