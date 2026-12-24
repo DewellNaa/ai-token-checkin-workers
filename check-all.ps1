@@ -111,8 +111,8 @@ foreach ($t in $targets) {
 }
 
 # 5. ZCode (智谱清言) CLI 与活动雷达状态
-$zcodeEngine = "C:\Users\naif\.zcode\engine\resources\glm\zcode.cjs"
-$zcodeCred = "C:\Users\naif\.zcode\v2\credentials.json"
+$zcodeEngine = Join-Path $env:USERPROFILE ".zcode\engine\resources\glm\zcode.cjs"
+$zcodeCred = Join-Path $env:USERPROFILE ".zcode\v2\credentials.json"
 if ((Test-Path $zcodeEngine) -and (Test-Path $zcodeCred)) {
   Write-Host ("  {0,-14} " -f "ZCode") -NoNewline
   Write-Host ("{0,-10} " -f "成功") -ForegroundColor Green -NoNewline

@@ -192,7 +192,10 @@ def save_state(state_obj):
 def notify_feishu_card(webhook_url, title, tag, template, message):
     if not webhook_url:
         try:
-            feishu_dir = r"C:\Users\naif\my-agent-hub\skills\antigravity\feishu-communicator\scripts"
+            feishu_dir = os.environ.get(
+                "FEISHU_CLIENT_DIR",
+                os.path.expanduser(r"~\my-agent-hub\skills\antigravity\feishu-communicator\scripts"),
+            )
             if feishu_dir not in sys.path:
                 sys.path.insert(0, feishu_dir)
             import feishu_client  # type: ignore

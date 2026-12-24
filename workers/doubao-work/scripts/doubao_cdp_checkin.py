@@ -29,7 +29,10 @@ import extract_doubao_token as edt  # type: ignore
 DOUBAO_EXE = r"D:\DoubaoWork\app\DoubaoWork.exe"
 CDP_PORT = 19223
 LOG_PATH = os.path.join(HERE, "doubao_cdp_checkin.log")
-FEISHU_CLIENT_DIR = r"C:\Users\naif\my-agent-hub\skills\antigravity\feishu-communicator\scripts"
+FEISHU_CLIENT_DIR = os.environ.get(
+    "FEISHU_CLIENT_DIR",
+    os.path.expanduser(r"~\my-agent-hub\skills\antigravity\feishu-communicator\scripts"),
+)
 
 
 def log(msg: str) -> None:

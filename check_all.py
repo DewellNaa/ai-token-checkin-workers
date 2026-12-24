@@ -115,8 +115,8 @@ else:
     print(f"  {'DoubaoWork':<14} [未运行] (本地计划任务尚未首次执行)")
 
 # 6. ZCode (智谱清言) CLI 与活动雷达状态
-zcode_engine = r'C:\Users\naif\.zcode\engine\resources\glm\zcode.cjs'
-zcode_cred = r'C:\Users\naif\.zcode\v2\credentials.json'
+zcode_engine = os.path.expanduser(r'~\.zcode\engine\resources\glm\zcode.cjs')
+zcode_cred = os.path.expanduser(r'~\.zcode\v2\credentials.json')
 if os.path.exists(zcode_engine) and os.path.exists(zcode_cred):
     print(f"  {'ZCode':<14} {'成功':<8} {'CLI v0.17.1 就绪':<20} BigModel Coding Plan | 飞书活动雷达守护中")
 else:

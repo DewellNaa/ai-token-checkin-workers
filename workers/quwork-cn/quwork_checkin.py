@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """QuWork (quwork.cn / llm.rrzu.com) 每日自动签到脚本。
 
-- 自动只读提取 C:\\Users\\naif\\AppData\\Roaming\\qurwork-desktop\\qurwork-desktop.sqlite 中 auth_session 的 accessToken
+- 自动只读提取 %APPDATA%\\qurwork-desktop\\qurwork-desktop.sqlite 中 auth_session 的 accessToken
 - 查询 GET https://llm.rrzu.com/api/user/daily-reward/status
 - 若今日可领 (can_claim=true)，调用 POST https://llm.rrzu.com/api/user/daily-reward/claim
 - 签到成功/失败/Token 临期 (<3天) 均通过飞书机器人推送至默认群聊 (FEISHU_HOME_CHANNEL)
@@ -20,7 +20,7 @@ import urllib.error
 import urllib.request
 
 SQLITE_PATH = os.path.join(
-    os.environ.get("APPDATA", r"C:\Users\naif\AppData\Roaming"),
+    os.environ.get("APPDATA", os.path.expanduser(r"~\AppData\Roaming")),
     "qurwork-desktop",
     "qurwork-desktop.sqlite",
 )
@@ -28,7 +28,10 @@ API_BASE = "https://llm.rrzu.com"
 STATUS_URL = f"{API_BASE}/api/user/daily-reward/status"
 CLAIM_URL = f"{API_BASE}/api/user/daily-reward/claim"
 LOG_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "quwork_checkin.log")
-FEISHU_CLIENT_DIR = r"C:\Users\naif\my-agent-hub\skills\antigravity\feishu-communicator\scripts"
+FEISHU_CLIENT_DIR = os.environ.get(
+    "FEISHU_CLIENT_DIR",
+    os.path.expanduser(r"~\my-agent-hub\skills\antigravity\feishu-communicator\scripts"),
+)
 
 
 def log(msg: str) -> None:
